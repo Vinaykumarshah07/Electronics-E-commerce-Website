@@ -1,6 +1,7 @@
+import './Footer.css';
 function Footer() {
   return (
-    <footer>
+    <footer className="footer">
       <h3>ElectroMart</h3>
 
       <p>© 2026 ElectroMart. All Rights Reserved.</p>

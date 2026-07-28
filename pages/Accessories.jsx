@@ -1,10 +1,15 @@
 import { useGetAccessoriesQuery } from "../Services/productsApi.js";
 import "./Accessories.css";
 import { useOutletContext } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../app/cartSlice.js";
+import {useNavigate} from "react-router-dom";
 
 function Accessories() {
   const { search } = useOutletContext();
   const { data, isLoading, error } = useGetAccessoriesQuery();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   if (isLoading) return <h2>Loading...</h2>;
   if (error) return <h2>Something went wrong!</h2>;
@@ -24,7 +29,15 @@ function Accessories() {
           <h3>{item.title}</h3>
           <p>$ {item.price}</p>
           <div className="product-buttons">
-            <button className="cart-btn">Add to Cart</button>
+            <button
+              className="cart-btn"
+              onClick={() => {
+                dispatch(addToCart(item));
+                navigate("/cart");
+              }}
+            >
+              Add to Cart
+            </button>
             <button className="buy-btn">Buy Now</button>
           </div>
         </div>

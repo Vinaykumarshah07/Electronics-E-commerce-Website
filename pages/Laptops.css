@@ -65,3 +65,74 @@
 .buy-btn:hover {
   background: #059669;
 }
+/* ================= Tablet ================= */
+@media (max-width: 1024px) {
+  .laptops-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .laptops-card img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .laptops-card h3 {
+    font-size: 20px;
+    min-height: 60px;
+  }
+
+  .laptops-card p {
+    font-size: 16px;
+  }
+
+  .product-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cart-btn,
+  .buy-btn {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
+/* ================= Mobile ================= */
+@media (max-width: 768px) {
+  .laptops-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .laptops-card {
+    width: 100%;
+  }
+
+  .laptops-card img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .laptops-card h3 {
+    font-size: 18px;
+    min-height: auto;
+  }
+
+  .laptops-card p {
+    font-size: 16px;
+  }
+
+  .product-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cart-btn,
+  .buy-btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
